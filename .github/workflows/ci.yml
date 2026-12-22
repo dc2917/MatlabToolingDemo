@@ -48,8 +48,10 @@ jobs:
         with:
           cache: true
       - name: Run MATLAB unit and regression tests
-        uses: matlab-actions/run-build@v3
+        uses: matlab-actions/run-tests@v3
         with:
-          tasks: test-unit test-regression
-          startup-options: -nojvm
+          source-folder: src
+          code-coverage-metrics: auto
+          code-coverage-html: code-coverage
+          code-coverage-cobertura: code-coverage/coverage.xml
           generate-summary: true
